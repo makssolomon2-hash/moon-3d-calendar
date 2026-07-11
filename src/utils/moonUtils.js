@@ -9,12 +9,12 @@ export const MOON_TEXTURE = new THREE.TextureLoader().load(
 );
 MOON_TEXTURE.colorSpace = THREE.SRGBColorSpace;
 
-export const SPARKLE_DOTS = Array.from({ length: 62 }, (_, i) => ({
+export const SPARKLE_DOTS = Array.from({ length: 260 }, (_, i) => ({
   left: `${(i * 37) % 100}%`,
   top: `${(i * 53) % 100}%`,
-  size: `${1 + ((i * 7) % 4)}px`,
-  dur: `${2.5 + ((i * 11) % 28) / 10}s`,
-  delay: `${((i * 17) % 90) / 10}s`,
+  size: `${1 + ((i * 7) % 5)}px`,
+  dur: `${2 + ((i * 11) % 32) / 10}s`,
+  delay: `${((i * 17) % 120) / 10}s`,
 }));
 
 export function getMoonData(date = new Date()) {

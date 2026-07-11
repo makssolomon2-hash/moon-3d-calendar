@@ -13,7 +13,13 @@ export default function MiniMoon({ phaseAngle, hemisphereFactor, spinOffset }) {
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(74, 74);
+
+    const resizeRenderer = () => {
+      const size = Math.max(34, Math.min(mount.clientWidth || 56, mount.clientHeight || 56));
+      renderer.setSize(size, size);
+    };
+
+    resizeRenderer();
     mount.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
@@ -46,7 +52,11 @@ export default function MiniMoon({ phaseAngle, hemisphereFactor, spinOffset }) {
     };
     render();
 
+    const ro = new ResizeObserver(() => resizeRenderer());
+    ro.observe(mount);
+
     return () => {
+      ro.disconnect();
       cancelAnimationFrame(frameRef.current);
       gsap.killTweensOf(mesh.rotation);
       mesh.geometry.dispose();
