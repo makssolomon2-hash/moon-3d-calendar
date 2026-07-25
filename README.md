@@ -75,22 +75,6 @@ npm run preview
 
 Lunar phase is calculated from a known new moon epoch (Jan 6, 2000 18:14 UTC) using the synodic month (≈ 29.5306 days). The sun-light direction in Three.js is derived from the phase angle so the 3D shading always matches the real sky.
 
----
-
-## 🤖 AI Authorship
-
-This project was built entirely through conversation with **GitHub Copilot** powered by **Claude Sonnet 4.6**. The prompts covered:
-
-1. Initial Vite + React JSX project scaffold
-2. Three.js moon scene with accurate phase lighting
-3. 30-day scrollable phase strip with mini 3D moons
-4. Clickable full-screen interactive moon detail modal with drag-to-rotate
-5. Procedural ambient space audio via Web Audio API
-6. Return animations and UX polish
-
-No human code was written — only natural-language instructions.
-
----
 
 ## 📄 License
 
